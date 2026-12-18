@@ -1,3 +1,4 @@
 data/
 *.csv
 .ipynb_checkpoints/
+outputs/04b/random_forest_pipeline.joblib

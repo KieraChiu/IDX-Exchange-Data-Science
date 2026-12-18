@@ -1,0 +1,179 @@
+{
+  "model": "LinearRegression",
+  "target": "ClosePrice",
+  "target_transform": {
+    "Tuned XGBoost": "log",
+    "Tuned LightGBM": "log",
+    "Default XGBoost": "log",
+    "Default LightGBM": "log"
+  },
+  "inverse_target_transform": "exp",
+  "training_window": 18,
+  "best_r2_window": 18,
+  "best_mdape_window": 12,
+  "selection_metric": "Mean validation MdAPE",
+  "validation_months": [
+    "2026-02",
+    "2026-03"
+  ],
+  "test_month": "2026-04",
+  "lower_quantile": 0.005,
+  "upper_quantile": 0.995,
+  "features": [
+    "Latitude",
+    "Longitude",
+    "LivingArea",
+    "ParkingTotal",
+    "YearBuilt",
+    "BathroomsTotalInteger",
+    "BedroomsTotal",
+    "GarageSpaces",
+    "LotSizeSquareFeet",
+    "Property_Age",
+    "Bed_Bath_Ratio",
+    "Month_Sin",
+    "Month_Cos",
+    "ViewYN",
+    "PoolPrivateYN",
+    "CountyOrParish",
+    "AttachedGarageYN",
+    "City",
+    "FireplaceYN",
+    "NewConstructionYN",
+    "PostalCode",
+    "Levels_clean",
+    "School_District"
+  ],
+  "numeric_features": [
+    "Latitude",
+    "Longitude",
+    "LivingArea",
+    "ParkingTotal",
+    "YearBuilt",
+    "BathroomsTotalInteger",
+    "BedroomsTotal",
+    "GarageSpaces",
+    "LotSizeSquareFeet",
+    "Property_Age",
+    "Bed_Bath_Ratio",
+    "Month_Sin",
+    "Month_Cos"
+  ],
+  "categorical_features": [
+    "ViewYN",
+    "PoolPrivateYN",
+    "CountyOrParish",
+    "AttachedGarageYN",
+    "City",
+    "FireplaceYN",
+    "NewConstructionYN",
+    "PostalCode",
+    "Levels_clean",
+    "School_District"
+  ],
+  "log_features": [
+    "LivingArea",
+    "LotSizeSquareFeet"
+  ],
+  "regular_numeric_features": [
+    "Latitude",
+    "Longitude",
+    "ParkingTotal",
+    "YearBuilt",
+    "BathroomsTotalInteger",
+    "BedroomsTotal",
+    "GarageSpaces"
+  ],
+  "baseline_numeric_features": [
+    "Latitude",
+    "Longitude",
+    "LivingArea",
+    "ParkingTotal",
+    "YearBuilt",
+    "BathroomsTotalInteger",
+    "BedroomsTotal",
+    "GarageSpaces",
+    "LotSizeSquareFeet"
+  ],
+  "baseline_categorical_features": [
+    "ViewYN",
+    "PoolPrivateYN",
+    "CountyOrParish",
+    "AttachedGarageYN",
+    "City",
+    "FireplaceYN",
+    "NewConstructionYN",
+    "PostalCode",
+    "Levels_clean"
+  ],
+  "baseline_features": [
+    "Latitude",
+    "Longitude",
+    "LivingArea",
+    "ParkingTotal",
+    "YearBuilt",
+    "BathroomsTotalInteger",
+    "BedroomsTotal",
+    "GarageSpaces",
+    "LotSizeSquareFeet",
+    "ViewYN",
+    "PoolPrivateYN",
+    "CountyOrParish",
+    "AttachedGarageYN",
+    "City",
+    "FireplaceYN",
+    "NewConstructionYN",
+    "PostalCode",
+    "Levels_clean"
+  ],
+  "engineered_numeric_features": [
+    "Property_Age",
+    "Bed_Bath_Ratio",
+    "Month_Sin",
+    "Month_Cos"
+  ],
+  "engineered_categorical_features": [
+    "School_District"
+  ],
+  "best_model": "Tuned XGBoost",
+  "selected_parameters": {
+    "Tuned XGBoost": {
+      "colsample_bytree": 0.85,
+      "learning_rate": 0.03,
+      "log_target": true,
+      "max_depth": 12,
+      "min_child_weight": 5,
+      "n_estimators": 1000,
+      "reg_alpha": 0.1,
+      "reg_lambda": 5,
+      "subsample": 0.85
+    },
+    "Tuned LightGBM": {
+      "colsample_bytree": 0.85,
+      "learning_rate": 0.03,
+      "log_target": true,
+      "max_depth": 12,
+      "min_child_samples": 15,
+      "n_estimators": 1000,
+      "num_leaves": 255,
+      "reg_alpha": 0.1,
+      "reg_lambda": 5,
+      "subsample": 0.85,
+      "subsample_freq": 1
+    },
+    "Default XGBoost": {},
+    "Default LightGBM": {}
+  },
+  "prediction_output": "dollars",
+  "random_state": 42,
+  "final_split": {
+    "Validation_Month": "2026-04",
+    "Training_Window": 18,
+    "Training_Start": "2024-10",
+    "Training_End": "2026-03",
+    "Training_Rows": 189434,
+    "Validation_Rows": 12330,
+    "Lower_Threshold": 190000.0,
+    "Upper_Threshold": 8500000.0
+  }
+}
